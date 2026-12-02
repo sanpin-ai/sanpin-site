@@ -1,0 +1,15 @@
+// 三品一頁式網站 sanpin-ai.com 的 Cloudflare 設定檔
+// 請不要修改這個檔案；要改請先問 Kevin
+{
+  "name": "sanpin-ai",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./sanpin-site"
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "sanpin-ai.com", "custom_domain": true },
+    { "pattern": "www.sanpin-ai.com", "custom_domain": true }
+  ]
+}
