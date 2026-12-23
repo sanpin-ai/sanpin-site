@@ -330,7 +330,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.que
 var f=document.getElementById('cform');if(!f)return;
 var t=f.dataset,box=document.getElementById('cf-box'),out=document.getElementById('cf-result'),btn=f.querySelector('button'),wid=null,token='',busy=false,loaded=false;
 function err(k,m){var i=f.elements[k];document.getElementById('er-'+k).textContent=m||'';if(m)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')}
-function say(m,c){out.textContent=m;out.className='result '+(c||'')}
+function say(m,c){out.textContent=m;out.className='result '+(c||'');if(c)out.scrollIntoView({block:'center'})}
 function reset(){token='';if(window.turnstile&&wid!==null)turnstile.reset(wid)}
 window.sanpinTurnstile=function(){wid=turnstile.render(box,{sitekey:t.sitekey,action:'contact',theme:'dark',size:'flexible',callback:function(v){token=v},'expired-callback':function(){token=''},'error-callback':function(){token=''}})};
 function load(){if(loaded)return;loaded=true;var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=sanpinTurnstile';s.async=true;document.head.appendChild(s)}

@@ -147,6 +147,30 @@ footer{padding-bottom:100px}
 /* 3) QR code and its caption: centered horizontally; long captions wrap instead of being cut */
 /* Korean page only: break lines at spaces only; very long words may still wrap */
 body{word-break:keep-all;overflow-wrap:anywhere}
+.contact2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.contact2 .contact,.contact2 .map{max-width:none;margin:0}
+.contact2 .map{aspect-ratio:4/3}
+.contact2 .contact{margin-top:14px}
+.cform h3{font-size:22px;line-height:1.5}
+.cform h3::after{content:"";display:block;width:48px;height:2px;background:var(--cyan);margin:10px 0 18px}
+.cform label{display:block;font-size:15px;color:var(--muted);margin-bottom:4px}
+.cform .req{color:var(--cyan);font-size:13px}
+.cform input:not([type=checkbox]),.cform textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:4px}
+.cform textarea{min-height:120px;resize:vertical;line-height:1.6}
+.cform input:focus-visible,.cform textarea:focus-visible,.cform button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.cform [aria-invalid=true]{border-color:#ff8a8a}
+.cform .err{min-height:22px;font-size:14px;line-height:22px;color:#ff9d9d}
+.cform .tip{font-size:13px;color:var(--muted)}
+.cform .agree{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.cform .agree input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--cyan)}
+.cform .agree label{color:var(--text);margin:0}
+.cform .agree a{color:var(--cyan);text-decoration:underline}
+.cform button{width:100%;justify-content:center;border:0;cursor:pointer;font-family:inherit;margin-top:12px}
+.cform button[aria-disabled=true]{opacity:.6;cursor:default}
+.cform .result{margin-top:12px;font-size:15px}
+.cform .result.ok{color:var(--cyan)}.cform .result.bad{color:#ff9d9d}
+.cform .cf-box{min-height:65px}
+@media(max-width:860px){.contact2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -260,20 +284,46 @@ body{word-break:keep-all;overflow-wrap:anywhere}
   <div class="wrap">
     <h2>문의하기</h2>
     <div class="sub">문의하기</div>
-    <div class="contact">
+    <div class="contact2">
+      <div>
+        <div class="map"><iframe src="https://www.google.com/maps?q=%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%92%8C%E7%BE%8E%E9%8E%AE%E5%BD%B0%E7%BE%8E%E8%B7%AF%E5%9B%9B%E6%AE%B5219%E8%99%9F&amp;hl=ko&amp;output=embed" title="SANPIN 위치 지도" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="contact">
       <ul>
         <li><span>이메일</span><a href="mailto:service@sanpin-ai.com">service@sanpin-ai.com</a></li>
         <li><span>전화</span><a href="tel:+88647569689">+886 4 756 9689</a></li>
         <li><span>주소</span><a href="https://maps.app.goo.gl/PUz4kVwTwMAG5nMMA" target="_blank" rel="noopener">No. 219, Sec. 4, Zhangmei Rd., Hemei Township, Changhua County 508007, Taiwan (R.O.C.)<br><small style="color:var(--muted)">508007 彰化縣和美鎮彰美路四段219號</small></a></li>
       </ul>
     </div>
-    <p class="note">LINE 상담은 다국어를 지원합니다.</p>
-    <div class="formbox">
-      <a class="btn btn-form" href="https://forms.gle/5HuAREV7AoJW7mDT8" target="_blank" rel="noopener">제휴 문의 양식</a>
-      <p>LINE 친구 추가가 어려우신 분은 연락처 등의 정보를 남겨 주세요. 저희가 먼저 연락드리겠습니다.</p>
+        <p class="note">LINE 상담은 다국어를 지원합니다.</p>
+        <div class="btns" style="margin-top:18px"><a class="btn btn-ghost" href="https://maps.app.goo.gl/PUz4kVwTwMAG5nMMA" target="_blank" rel="noopener">Google 지도로 길 찾기</a></div>
+      </div>
+      <form class="cform" id="cform" novalidate data-lang="ko" data-sitekey="0x4AAAAAAG-FCEwnpxVSe-CD"
+        data-name="이름을 입력해 주세요(60자 이내)" data-phone="올바른 전화번호를 입력해 주세요" data-email="이메일 형식이 올바르지 않습니다. 또는 비워 두세요" data-email-needed="소식 수신에 체크하셨습니다. 이메일을 입력하시거나 체크를 해제해 주세요" data-message="메시지는 1,000자 이내로 입력해 주세요" data-consent="먼저 고지사항을 읽고 동의에 체크해 주세요"
+        data-captcha="봇 방지 인증이 아직 완료되지 않았습니다. 잠시 후 다시 제출해 주세요" data-rate="제출 횟수가 너무 많습니다. 1분 후에 다시 시도해 주세요" data-sending="제출 중…" data-sent="제출되었습니다. 감사합니다! 최대한 빨리 연락드리겠습니다." data-fail="현재 제출할 수 없습니다. 입력하신 내용은 그대로 남아 있습니다. 잠시 후 다시 시도하시거나 전화(+886 4 756 9689) 또는 이메일(service@sanpin-ai.com)로 직접 연락해 주세요.">
+        <h3>정보를 남겨 주시면 저희가 도와드리겠습니다</h3>
+        <p class="tip" style="margin-bottom:14px">아래 입력란을 클릭하면 이 페이지에 Cloudflare의 봇 방지 인증이 로드됩니다. 자세한 내용은 <a href="/ko/privacy/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">“개인정보 고지사항”</a>의 III. 3번 항목을 참고해 주세요.</p>
+        <label for="cf-name">이름 <span class="req">필수</span></label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="er-name">
+        <div class="err" id="er-name" aria-live="polite"></div>
+        <label for="cf-phone">전화번호 <span class="req">필수</span></label>
+        <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required aria-describedby="er-phone">
+        <div class="err" id="er-phone" aria-live="polite"></div>
+        <label for="cf-email">이메일(선택)</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="100" aria-describedby="er-email">
+        <div class="err" id="er-email" aria-live="polite"></div>
+        <label for="cf-message">메시지</label>
+        <textarea id="cf-message" name="message" maxlength="1000" aria-describedby="tip-message er-message"></textarea>
+        <div class="tip" id="tip-message">주민등록번호, 진료 기록, 은행 계좌번호 등의 정보는 입력하지 마세요.</div>
+        <div class="err" id="er-message" aria-live="polite"></div>
+        <div class="cf-box" id="cf-box"></div>
+        <div class="agree"><input id="cf-consent" name="consent" type="checkbox" required aria-describedby="er-consent"><label for="cf-consent"><a href="/ko/privacy/" target="_blank" rel="noopener">“개인정보 고지사항”</a>을 읽고 동의합니다</label></div>
+        <div class="err" id="er-consent" aria-live="polite"></div>
+        <div class="agree" style="margin-top:0"><input id="cf-marketing" name="marketing" type="checkbox"><label for="cf-marketing">SANPIN에서 이메일로 보내는 혜택 및 서비스 소식을 받고 싶습니다 (선택 사항입니다. 선택하지 않아도 제출할 수 있으며, 이후 언제든지 수신을 취소할 수 있습니다. 선택하시면 이메일도 함께 입력해 주세요.)</label></div>
+        <button class="btn btn-form" type="submit">제출</button>
+        <div class="result" id="cf-result" aria-live="polite"></div>
+        <noscript><p class="tip">이 양식을 사용하려면 JavaScript를 켜야 합니다. 전화나 이메일로 직접 연락하셔도 됩니다.</p></noscript>
+      </form>
     </div>
-    <div class="map"><iframe src="https://www.google.com/maps?q=%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%92%8C%E7%BE%8E%E9%8E%AE%E5%BD%B0%E7%BE%8E%E8%B7%AF%E5%9B%9B%E6%AE%B5219%E8%99%9F&amp;hl=ko&amp;output=embed" title="SANPIN 위치 지도" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <div class="btns" style="margin-top:18px"><a class="btn btn-ghost" href="https://maps.app.goo.gl/PUz4kVwTwMAG5nMMA" target="_blank" rel="noopener">Google 지도로 길 찾기</a></div>
   </div>
 </section>
 
@@ -283,6 +333,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
     <a href="#about">회사 소개</a>
     <a href="#works">작품</a>
     <a href="#contact">문의하기</a>
+    <a href="/ko/browsing/">웹사이트 열람 안내</a>
   </div>
   <div class="social foot-social">
       <a href="https://www.youtube.com/@SANPIN%E7%9F%AD%E5%BD%B1%E9%9F%B3" target="_blank" rel="noopener noreferrer" aria-label="SANPIN의 YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
@@ -298,6 +349,38 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 <script>
 document.addEventListener('click',function(e){document.querySelectorAll('.lang[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.lang[open]').forEach(function(d){d.removeAttribute('open')})});
+</script>
+<script>
+(function(){
+var f=document.getElementById('cform');if(!f)return;
+var t=f.dataset,box=document.getElementById('cf-box'),out=document.getElementById('cf-result'),btn=f.querySelector('button'),wid=null,token='',busy=false,loaded=false;
+function err(k,m){var i=f.elements[k];document.getElementById('er-'+k).textContent=m||'';if(m)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')}
+function say(m,c){out.textContent=m;out.className='result '+(c||'');if(c)out.scrollIntoView({block:'center'})}
+function reset(){token='';if(window.turnstile&&wid!==null)turnstile.reset(wid)}
+window.sanpinTurnstile=function(){wid=turnstile.render(box,{sitekey:t.sitekey,action:'contact',theme:'dark',size:'flexible',callback:function(v){token=v},'expired-callback':function(){token=''},'error-callback':function(){token=''}})};
+function load(){if(loaded)return;loaded=true;var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=sanpinTurnstile';s.async=true;document.head.appendChild(s)}
+f.addEventListener('focusin',load);
+f.addEventListener('input',function(e){if(e.target.name==='marketing')err('email','');if(e.target.name&&document.getElementById('er-'+e.target.name))err(e.target.name,'')});
+f.addEventListener('submit',function(e){
+e.preventDefault();if(busy)return;say('');
+var d={name:f.elements.name.value.trim(),phone:f.elements.phone.value.trim(),email:f.elements.email.value.trim(),message:f.elements.message.value.trim(),consent:f.elements.consent.checked,marketing:f.elements.marketing.checked,lang:t.lang},n=d.phone.replace(/\D/g,'').length,bad=[];
+if(!d.name)bad.push('name');
+if(!/^[0-9+\-() #.]+$/.test(d.phone)||n<6||n>20)bad.push('phone');
+if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))bad.push('email');
+var need=d.marketing&&!d.email;if(need)bad.push('email');
+if(!d.consent)bad.push('consent');
+['name','phone','email','message','consent'].forEach(function(k){err(k,bad.indexOf(k)>-1?(k==='email'&&need?t.emailNeeded:t[k]):'')});
+if(bad.length){f.elements[bad[0]].focus();return}
+if(!token){load();say(t.captcha,'bad');return}
+d.token=token;busy=true;btn.setAttribute('aria-disabled','true');say(t.sending);
+fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
+if(r.ok){f.reset();say(t.sent,'ok')}
+else if(['name','phone','email','message','consent'].indexOf(r.code)>-1){err(r.code,t[r.code]);say('');f.elements[r.code].focus()}
+else if(r.code==='email_needed'){err('email',t.emailNeeded);say('');f.elements.email.focus()}
+else say(r.code==='captcha'?t.captcha:r.code==='rate'?t.rate:t.fail,'bad')
+}).catch(function(){say(t.fail,'bad')}).then(function(){busy=false;btn.removeAttribute('aria-disabled');reset()})
+});
+})();
 </script>
 </body>
 </html>

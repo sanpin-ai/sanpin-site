@@ -139,6 +139,30 @@ footer{padding-bottom:100px}
 .hero h1 .bar,.about .slogan .bar{display:none}
 .about .slogan{text-align:center}
 }
+.contact2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.contact2 .contact,.contact2 .map{max-width:none;margin:0}
+.contact2 .map{aspect-ratio:4/3}
+.contact2 .contact{margin-top:14px}
+.cform h3{font-size:22px;line-height:1.5}
+.cform h3::after{content:"";display:block;width:48px;height:2px;background:var(--cyan);margin:10px 0 18px}
+.cform label{display:block;font-size:15px;color:var(--muted);margin-bottom:4px}
+.cform .req{color:var(--cyan);font-size:13px}
+.cform input:not([type=checkbox]),.cform textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:4px}
+.cform textarea{min-height:120px;resize:vertical;line-height:1.6}
+.cform input:focus-visible,.cform textarea:focus-visible,.cform button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.cform [aria-invalid=true]{border-color:#ff8a8a}
+.cform .err{min-height:22px;font-size:14px;line-height:22px;color:#ff9d9d}
+.cform .tip{font-size:13px;color:var(--muted)}
+.cform .agree{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.cform .agree input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--cyan)}
+.cform .agree label{color:var(--text);margin:0}
+.cform .agree a{color:var(--cyan);text-decoration:underline}
+.cform button{width:100%;justify-content:center;border:0;cursor:pointer;font-family:inherit;margin-top:12px}
+.cform button[aria-disabled=true]{opacity:.6;cursor:default}
+.cform .result{margin-top:12px;font-size:15px}
+.cform .result.ok{color:var(--cyan)}.cform .result.bad{color:#ff9d9d}
+.cform .cf-box{min-height:65px}
+@media(max-width:860px){.contact2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -252,19 +276,45 @@ footer{padding-bottom:100px}
   <div class="wrap">
     <h2>Contact Us</h2>
     <div class="sub">CONTACT</div>
-    <div class="contact">
+    <div class="contact2">
+      <div>
+        <div class="map"><iframe src="https://www.google.com/maps?q=%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%92%8C%E7%BE%8E%E9%8E%AE%E5%BD%B0%E7%BE%8E%E8%B7%AF%E5%9B%9B%E6%AE%B5219%E8%99%9F&amp;hl=en&amp;output=embed" title="SANPIN location map" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="contact">
       <ul>
         <li><span>Email</span><a href="mailto:service@sanpin-ai.com">service@sanpin-ai.com</a></li>
         <li><span>Phone</span><a href="tel:+88647569689">+886 4 756 9689</a></li>
         <li><span>Address</span><a href="https://maps.app.goo.gl/PUz4kVwTwMAG5nMMA" target="_blank" rel="noopener">No. 219, Sec. 4, Zhangmei Rd., Hemei Township, Changhua County 508007, Taiwan (R.O.C.)<br><small style="color:var(--muted)">508007 彰化縣和美鎮彰美路四段219號</small></a></li>
       </ul>
     </div>
-    <div class="formbox">
-      <a class="btn btn-form" href="https://forms.gle/5HuAREV7AoJW7mDT8" target="_blank" rel="noopener">Collaboration Request Form</a>
-      <p>If you'd rather not add us on LINE, leave your details and we will contact you.</p>
+        <div class="btns" style="margin-top:18px"><a class="btn btn-ghost" href="https://maps.app.goo.gl/PUz4kVwTwMAG5nMMA" target="_blank" rel="noopener">Navigate with Google Maps</a></div>
+      </div>
+      <form class="cform" id="cform" novalidate data-lang="en" data-sitekey="0x4AAAAAAG-FCEwnpxVSe-CD"
+        data-name="Please enter your name (up to 60 characters)" data-phone="Please enter a valid phone number" data-email="The Email format is not correct, or leave it empty for now" data-email-needed="You ticked that you want to receive news. Please enter your Email, or untick the box" data-message="Please keep your message within 1,000 characters" data-consent="Please read the notice and tick the box to agree first"
+        data-captcha="The anti-bot verification is not complete yet. Please wait a moment and submit again" data-rate="Too many submissions. Please try again in 1 minute" data-sending="Sending…" data-sent="Sent. Thank you! We will contact you as soon as possible." data-fail="We cannot send it right now. What you entered is still here. Please try again later, or call +886 4 756 9689 or email service@sanpin-ai.com directly.">
+        <h3>Leave your details and let us help you</h3>
+        <p class="tip" style="margin-bottom:14px">When you click into a field below, this page loads Cloudflare's anti-bot verification. For details, see Section III, item 3 of the <a href="/en/privacy/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">“Personal Data Notice”</a>.</p>
+        <label for="cf-name">Name <span class="req">Required</span></label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="er-name">
+        <div class="err" id="er-name" aria-live="polite"></div>
+        <label for="cf-phone">Phone <span class="req">Required</span></label>
+        <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required aria-describedby="er-phone">
+        <div class="err" id="er-phone" aria-live="polite"></div>
+        <label for="cf-email">Email (optional)</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="100" aria-describedby="er-email">
+        <div class="err" id="er-email" aria-live="polite"></div>
+        <label for="cf-message">Message</label>
+        <textarea id="cf-message" name="message" maxlength="1000" aria-describedby="tip-message er-message"></textarea>
+        <div class="tip" id="tip-message">Please do not enter ID numbers, medical records, bank account numbers or similar data.</div>
+        <div class="err" id="er-message" aria-live="polite"></div>
+        <div class="cf-box" id="cf-box"></div>
+        <div class="agree"><input id="cf-consent" name="consent" type="checkbox" required aria-describedby="er-consent"><label for="cf-consent">I have read and agree to the <a href="/en/privacy/" target="_blank" rel="noopener">“Personal Data Notice”</a></label></div>
+        <div class="err" id="er-consent" aria-live="polite"></div>
+        <div class="agree" style="margin-top:0"><input id="cf-marketing" name="marketing" type="checkbox"><label for="cf-marketing">I would like to receive offers and service news from SANPIN by Email (Optional. You can still submit without ticking it, and you can unsubscribe at any time. If you tick it, please also enter your Email.)</label></div>
+        <button class="btn btn-form" type="submit">Submit</button>
+        <div class="result" id="cf-result" aria-live="polite"></div>
+        <noscript><p class="tip">This form requires JavaScript to be turned on. You can also call or email us directly.</p></noscript>
+      </form>
     </div>
-    <div class="map"><iframe src="https://www.google.com/maps?q=%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%92%8C%E7%BE%8E%E9%8E%AE%E5%BD%B0%E7%BE%8E%E8%B7%AF%E5%9B%9B%E6%AE%B5219%E8%99%9F&amp;hl=en&amp;output=embed" title="SANPIN location map" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <div class="btns" style="margin-top:18px"><a class="btn btn-ghost" href="https://maps.app.goo.gl/PUz4kVwTwMAG5nMMA" target="_blank" rel="noopener">Navigate with Google Maps</a></div>
   </div>
 </section>
 
@@ -274,6 +324,7 @@ footer{padding-bottom:100px}
     <a href="#about">About</a>
     <a href="#works">Portfolio</a>
     <a href="#contact">Contact</a>
+    <a href="/en/browsing/">Website Browsing Notice</a>
   </div>
   <div class="social foot-social">
       <a href="https://www.youtube.com/@SANPIN%E7%9F%AD%E5%BD%B1%E9%9F%B3" target="_blank" rel="noopener noreferrer" aria-label="SANPIN on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
@@ -289,6 +340,38 @@ footer{padding-bottom:100px}
 <script>
 document.addEventListener('click',function(e){document.querySelectorAll('.lang[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.lang[open]').forEach(function(d){d.removeAttribute('open')})});
+</script>
+<script>
+(function(){
+var f=document.getElementById('cform');if(!f)return;
+var t=f.dataset,box=document.getElementById('cf-box'),out=document.getElementById('cf-result'),btn=f.querySelector('button'),wid=null,token='',busy=false,loaded=false;
+function err(k,m){var i=f.elements[k];document.getElementById('er-'+k).textContent=m||'';if(m)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')}
+function say(m,c){out.textContent=m;out.className='result '+(c||'');if(c)out.scrollIntoView({block:'center'})}
+function reset(){token='';if(window.turnstile&&wid!==null)turnstile.reset(wid)}
+window.sanpinTurnstile=function(){wid=turnstile.render(box,{sitekey:t.sitekey,action:'contact',theme:'dark',size:'flexible',callback:function(v){token=v},'expired-callback':function(){token=''},'error-callback':function(){token=''}})};
+function load(){if(loaded)return;loaded=true;var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=sanpinTurnstile';s.async=true;document.head.appendChild(s)}
+f.addEventListener('focusin',load);
+f.addEventListener('input',function(e){if(e.target.name==='marketing')err('email','');if(e.target.name&&document.getElementById('er-'+e.target.name))err(e.target.name,'')});
+f.addEventListener('submit',function(e){
+e.preventDefault();if(busy)return;say('');
+var d={name:f.elements.name.value.trim(),phone:f.elements.phone.value.trim(),email:f.elements.email.value.trim(),message:f.elements.message.value.trim(),consent:f.elements.consent.checked,marketing:f.elements.marketing.checked,lang:t.lang},n=d.phone.replace(/\D/g,'').length,bad=[];
+if(!d.name)bad.push('name');
+if(!/^[0-9+\-() #.]+$/.test(d.phone)||n<6||n>20)bad.push('phone');
+if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))bad.push('email');
+var need=d.marketing&&!d.email;if(need)bad.push('email');
+if(!d.consent)bad.push('consent');
+['name','phone','email','message','consent'].forEach(function(k){err(k,bad.indexOf(k)>-1?(k==='email'&&need?t.emailNeeded:t[k]):'')});
+if(bad.length){f.elements[bad[0]].focus();return}
+if(!token){load();say(t.captcha,'bad');return}
+d.token=token;busy=true;btn.setAttribute('aria-disabled','true');say(t.sending);
+fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
+if(r.ok){f.reset();say(t.sent,'ok')}
+else if(['name','phone','email','message','consent'].indexOf(r.code)>-1){err(r.code,t[r.code]);say('');f.elements[r.code].focus()}
+else if(r.code==='email_needed'){err('email',t.emailNeeded);say('');f.elements.email.focus()}
+else say(r.code==='captcha'?t.captcha:r.code==='rate'?t.rate:t.fail,'bad')
+}).catch(function(){say(t.fail,'bad')}).then(function(){busy=false;btn.removeAttribute('aria-disabled');reset()})
+});
+})();
 </script>
 </body>
 </html>

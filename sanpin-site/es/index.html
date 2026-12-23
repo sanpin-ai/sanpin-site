@@ -145,6 +145,30 @@ footer{padding-bottom:100px}
 /* 2) narrow phones: keep the language button (e.g. Bahasa Indonesia) from overflowing the header */
 @media(max-width:400px){.lang summary{padding:5px 8px;font-size:13px;gap:4px}.lang-label{font-size:10px}}
 /* 3) QR code and its caption: centered horizontally; long captions wrap instead of being cut */
+.contact2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.contact2 .contact,.contact2 .map{max-width:none;margin:0}
+.contact2 .map{aspect-ratio:4/3}
+.contact2 .contact{margin-top:14px}
+.cform h3{font-size:22px;line-height:1.5}
+.cform h3::after{content:"";display:block;width:48px;height:2px;background:var(--cyan);margin:10px 0 18px}
+.cform label{display:block;font-size:15px;color:var(--muted);margin-bottom:4px}
+.cform .req{color:var(--cyan);font-size:13px}
+.cform input:not([type=checkbox]),.cform textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:4px}
+.cform textarea{min-height:120px;resize:vertical;line-height:1.6}
+.cform input:focus-visible,.cform textarea:focus-visible,.cform button:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.cform [aria-invalid=true]{border-color:#ff8a8a}
+.cform .err{min-height:22px;font-size:14px;line-height:22px;color:#ff9d9d}
+.cform .tip{font-size:13px;color:var(--muted)}
+.cform .agree{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.cform .agree input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--cyan)}
+.cform .agree label{color:var(--text);margin:0}
+.cform .agree a{color:var(--cyan);text-decoration:underline}
+.cform button{width:100%;justify-content:center;border:0;cursor:pointer;font-family:inherit;margin-top:12px}
+.cform button[aria-disabled=true]{opacity:.6;cursor:default}
+.cform .result{margin-top:12px;font-size:15px}
+.cform .result.ok{color:var(--cyan)}.cform .result.bad{color:#ff9d9d}
+.cform .cf-box{min-height:65px}
+@media(max-width:860px){.contact2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -258,20 +282,46 @@ footer{padding-bottom:100px}
   <div class="wrap">
     <h2>Contáctenos</h2>
     <div class="sub">CONTACTO</div>
-    <div class="contact">
+    <div class="contact2">
+      <div>
+        <div class="map"><iframe src="https://www.google.com/maps?q=%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%92%8C%E7%BE%8E%E9%8E%AE%E5%BD%B0%E7%BE%8E%E8%B7%AF%E5%9B%9B%E6%AE%B5219%E8%99%9F&amp;hl=es&amp;output=embed" title="Mapa de ubicación de SANPIN" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="contact">
       <ul>
         <li><span>Email</span><a href="mailto:service@sanpin-ai.com">service@sanpin-ai.com</a></li>
         <li><span>Teléfono</span><a href="tel:+88647569689">+886 4 756 9689</a></li>
         <li><span>Dirección</span><a href="https://maps.app.goo.gl/PUz4kVwTwMAG5nMMA" target="_blank" rel="noopener">No. 219, Sec. 4, Zhangmei Rd., Hemei Township, Changhua County 508007, Taiwan (R.O.C.)<br><small style="color:var(--muted)">508007 彰化縣和美鎮彰美路四段219號</small></a></li>
       </ul>
     </div>
-    <p class="note">La atención al cliente por LINE está disponible en varios idiomas.</p>
-    <div class="formbox">
-      <a class="btn btn-form" href="https://forms.gle/5HuAREV7AoJW7mDT8" target="_blank" rel="noopener">Formulario de solicitud de colaboración</a>
-      <p>Si prefiere no agregarnos en LINE, deje sus datos y nos pondremos en contacto con usted.</p>
+        <p class="note">La atención al cliente por LINE está disponible en varios idiomas.</p>
+        <div class="btns" style="margin-top:18px"><a class="btn btn-ghost" href="https://maps.app.goo.gl/PUz4kVwTwMAG5nMMA" target="_blank" rel="noopener">Cómo llegar con Google Maps</a></div>
+      </div>
+      <form class="cform" id="cform" novalidate data-lang="es" data-sitekey="0x4AAAAAAG-FCEwnpxVSe-CD"
+        data-name="Escriba su nombre (máximo 60 caracteres)" data-phone="Escriba un número de teléfono válido" data-email="El formato del Email no es correcto, o déjelo vacío por ahora" data-email-needed="Ha marcado que desea recibir novedades. Escriba su Email o desmarque la casilla" data-message="El mensaje debe tener 1.000 caracteres como máximo" data-consent="Lea primero el aviso y marque la casilla de aceptación"
+        data-captcha="La verificación antibots aún no se ha completado. Espere un momento y vuelva a enviar" data-rate="Demasiados envíos. Inténtelo de nuevo dentro de 1 minuto" data-sending="Enviando…" data-sent="Enviado. ¡Gracias! Nos pondremos en contacto con usted lo antes posible." data-fail="No se puede enviar en este momento. Lo que escribió sigue aquí. Inténtelo más tarde, o llame al +886 4 756 9689 o escriba a service@sanpin-ai.com directamente.">
+        <h3>Déjenos sus datos y le atenderemos</h3>
+        <p class="tip" style="margin-bottom:14px">Al hacer clic en los campos de abajo, esta página carga la verificación antibots de Cloudflare. Para más detalles, consulte la sección III, punto 3 del <a href="/es/privacy/" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:underline">“Aviso de datos personales”</a>.</p>
+        <label for="cf-name">Nombre <span class="req">Obligatorio</span></label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="er-name">
+        <div class="err" id="er-name" aria-live="polite"></div>
+        <label for="cf-phone">Teléfono <span class="req">Obligatorio</span></label>
+        <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required aria-describedby="er-phone">
+        <div class="err" id="er-phone" aria-live="polite"></div>
+        <label for="cf-email">Email (opcional)</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="100" aria-describedby="er-email">
+        <div class="err" id="er-email" aria-live="polite"></div>
+        <label for="cf-message">Mensaje</label>
+        <textarea id="cf-message" name="message" maxlength="1000" aria-describedby="tip-message er-message"></textarea>
+        <div class="tip" id="tip-message">Por favor, no escriba números de documento de identidad, historiales médicos, números de cuenta bancaria ni datos similares.</div>
+        <div class="err" id="er-message" aria-live="polite"></div>
+        <div class="cf-box" id="cf-box"></div>
+        <div class="agree"><input id="cf-consent" name="consent" type="checkbox" required aria-describedby="er-consent"><label for="cf-consent">He leído y acepto el <a href="/es/privacy/" target="_blank" rel="noopener">“Aviso de datos personales”</a></label></div>
+        <div class="err" id="er-consent" aria-live="polite"></div>
+        <div class="agree" style="margin-top:0"><input id="cf-marketing" name="marketing" type="checkbox"><label for="cf-marketing">Deseo recibir por Email las ofertas y novedades de servicios de SANPIN (Opcional. Puede enviar el formulario sin marcarla y cancelar en cualquier momento. Si la marca, indique también su Email.)</label></div>
+        <button class="btn btn-form" type="submit">Enviar</button>
+        <div class="result" id="cf-result" aria-live="polite"></div>
+        <noscript><p class="tip">Este formulario requiere tener JavaScript activado. También puede llamarnos o escribirnos un Email directamente.</p></noscript>
+      </form>
     </div>
-    <div class="map"><iframe src="https://www.google.com/maps?q=%E5%BD%B0%E5%8C%96%E7%B8%A3%E5%92%8C%E7%BE%8E%E9%8E%AE%E5%BD%B0%E7%BE%8E%E8%B7%AF%E5%9B%9B%E6%AE%B5219%E8%99%9F&amp;hl=es&amp;output=embed" title="Mapa de ubicación de SANPIN" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <div class="btns" style="margin-top:18px"><a class="btn btn-ghost" href="https://maps.app.goo.gl/PUz4kVwTwMAG5nMMA" target="_blank" rel="noopener">Cómo llegar con Google Maps</a></div>
   </div>
 </section>
 
@@ -281,6 +331,7 @@ footer{padding-bottom:100px}
     <a href="#about">Nosotros</a>
     <a href="#works">Portafolio</a>
     <a href="#contact">Contacto</a>
+    <a href="/es/browsing/">Aviso de navegación del sitio web</a>
   </div>
   <div class="social foot-social">
       <a href="https://www.youtube.com/@SANPIN%E7%9F%AD%E5%BD%B1%E9%9F%B3" target="_blank" rel="noopener noreferrer" aria-label="SANPIN en YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
@@ -296,6 +347,38 @@ footer{padding-bottom:100px}
 <script>
 document.addEventListener('click',function(e){document.querySelectorAll('.lang[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.lang[open]').forEach(function(d){d.removeAttribute('open')})});
+</script>
+<script>
+(function(){
+var f=document.getElementById('cform');if(!f)return;
+var t=f.dataset,box=document.getElementById('cf-box'),out=document.getElementById('cf-result'),btn=f.querySelector('button'),wid=null,token='',busy=false,loaded=false;
+function err(k,m){var i=f.elements[k];document.getElementById('er-'+k).textContent=m||'';if(m)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')}
+function say(m,c){out.textContent=m;out.className='result '+(c||'');if(c)out.scrollIntoView({block:'center'})}
+function reset(){token='';if(window.turnstile&&wid!==null)turnstile.reset(wid)}
+window.sanpinTurnstile=function(){wid=turnstile.render(box,{sitekey:t.sitekey,action:'contact',theme:'dark',size:'flexible',callback:function(v){token=v},'expired-callback':function(){token=''},'error-callback':function(){token=''}})};
+function load(){if(loaded)return;loaded=true;var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=sanpinTurnstile';s.async=true;document.head.appendChild(s)}
+f.addEventListener('focusin',load);
+f.addEventListener('input',function(e){if(e.target.name==='marketing')err('email','');if(e.target.name&&document.getElementById('er-'+e.target.name))err(e.target.name,'')});
+f.addEventListener('submit',function(e){
+e.preventDefault();if(busy)return;say('');
+var d={name:f.elements.name.value.trim(),phone:f.elements.phone.value.trim(),email:f.elements.email.value.trim(),message:f.elements.message.value.trim(),consent:f.elements.consent.checked,marketing:f.elements.marketing.checked,lang:t.lang},n=d.phone.replace(/\D/g,'').length,bad=[];
+if(!d.name)bad.push('name');
+if(!/^[0-9+\-() #.]+$/.test(d.phone)||n<6||n>20)bad.push('phone');
+if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))bad.push('email');
+var need=d.marketing&&!d.email;if(need)bad.push('email');
+if(!d.consent)bad.push('consent');
+['name','phone','email','message','consent'].forEach(function(k){err(k,bad.indexOf(k)>-1?(k==='email'&&need?t.emailNeeded:t[k]):'')});
+if(bad.length){f.elements[bad[0]].focus();return}
+if(!token){load();say(t.captcha,'bad');return}
+d.token=token;busy=true;btn.setAttribute('aria-disabled','true');say(t.sending);
+fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
+if(r.ok){f.reset();say(t.sent,'ok')}
+else if(['name','phone','email','message','consent'].indexOf(r.code)>-1){err(r.code,t[r.code]);say('');f.elements[r.code].focus()}
+else if(r.code==='email_needed'){err('email',t.emailNeeded);say('');f.elements.email.focus()}
+else say(r.code==='captcha'?t.captcha:r.code==='rate'?t.rate:t.fail,'bad')
+}).catch(function(){say(t.fail,'bad')}).then(function(){busy=false;btn.removeAttribute('aria-disabled');reset()})
+});
+})();
 </script>
 </body>
 </html>
